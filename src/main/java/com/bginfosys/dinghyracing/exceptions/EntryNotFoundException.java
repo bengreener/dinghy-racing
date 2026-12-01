@@ -1,6 +1,6 @@
 package com.bginfosys.dinghyracing.exceptions;
 
-public class EntryNotFoundException extends DomainRuleException {
+public class EntryNotFoundException extends RuntimeException {
 
 	private static final long serialVersionUID = 1L;
 	

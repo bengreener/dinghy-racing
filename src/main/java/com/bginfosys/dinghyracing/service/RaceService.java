@@ -48,10 +48,10 @@ public class RaceService {
 	
 	@Transactional
 	public Race updateProgressIndicators(DirectRace race) {
-		Set<Entry> entriesSet = race.getSignedUp().stream().map(SignedUp::getEntry).filter(e -> e.getScoringAbbreviation() == "").collect(Collectors.toSet()); // hopefully more effecient to create this set and convert to stream as required than to keep filtering entries from Set<SignedUp> 
+		Set<Entry> entriesSet = race.getSignedUp().stream().map(SignedUp::getEntry).filter(e -> e.getScoringAbbreviation() == "").collect(Collectors.toSet()); // hopefully more efficient to create this set and convert to stream as required than to keep filtering entries from Set<SignedUp> 
 		if(race.getChequeredFlagFinish()) {
-			// get the fastest entry that has sailed the course, if any
-			Optional<Entry> optFirstFinisher = entriesSet.stream().filter(e -> e.getLapsSailed() == race.getPlannedLaps()).sorted((e1, e2) -> e1.getSumOfLapTimes().compareTo(e2.getSumOfLapTimes())).findFirst();
+			// get the fastest entry that has finished, if any
+			Optional<Entry> optFirstFinisher = entriesSet.stream().filter(e -> e.getEarlyFinish() || (e.getLapsSailed() == race.getPlannedLaps())).sorted((e1, e2) -> e1.getSumOfLapTimes().compareTo(e2.getSumOfLapTimes())).findFirst();
 			if (optFirstFinisher.isPresent()) {
 				// get all entries that have finished a lap after the winning entry finished
 				Set<Entry> finishedEntries = entriesSet.stream().filter(e -> e.getSumOfLapTimes().compareTo(optFirstFinisher.get().getSumOfLapTimes()) >= 0).collect(Collectors.toSet());

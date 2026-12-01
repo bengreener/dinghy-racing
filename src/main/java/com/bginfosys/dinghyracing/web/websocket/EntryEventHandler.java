@@ -31,7 +31,9 @@ import org.springframework.data.rest.core.annotation.RepositoryEventHandler;
 import org.springframework.hateoas.server.EntityLinks;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionalEventListener;
 
+import com.bginfosys.dinghyracing.event.EntryUpdatedEvent;
 import com.bginfosys.dinghyracing.model.DirectRace;
 import com.bginfosys.dinghyracing.model.Entry;
 import com.bginfosys.dinghyracing.model.Lap;
@@ -39,7 +41,7 @@ import com.bginfosys.dinghyracing.model.Race;
 import com.bginfosys.dinghyracing.model.SignedUp;
 
 @Component
-@RepositoryEventHandler(Entry.class)
+@RepositoryEventHandler
 public class EntryEventHandler {
 	
 	Logger logger = LoggerFactory.getLogger(EntryEventHandler.class);
@@ -51,6 +53,11 @@ public class EntryEventHandler {
 	public EntryEventHandler(SimpMessagingTemplate websocket, EntityLinks entityLinks) {
 		this.websocket = websocket;
 		this.entityLinks = entityLinks;
+	}
+	
+	@TransactionalEventListener
+	public void handleUpdateEntry(EntryUpdatedEvent updateEntryEvent) {
+		updateEntry(updateEntryEvent.getEntry());
 	}
 	
 	// entry created

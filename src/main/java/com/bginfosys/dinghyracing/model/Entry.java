@@ -81,6 +81,8 @@ public class Entry {
 	
 	private boolean finishedRace; // record value so it is stored in database and version/ ETag is updated if it changes; helps keep clients up to date. DO NOT use to determine race progress when adding and removing laps.
 	
+	private boolean earlyFinish; // supports finishing an entry before they have sailed the set course. This allows a club to finish tail enders early to meet time constraints for race durations.
+	
 	public Entry() {}
 	
 	public Entry(Competitor helm, Dinghy dinghy) {
@@ -216,6 +218,14 @@ public class Entry {
 		}
 	}
 	
+	public boolean getEarlyFinish() {
+		return earlyFinish;
+	}
+
+	public void setEarlyFinish(boolean earlyFinish) {
+		this.earlyFinish = earlyFinish;
+	}
+
 	@JsonIgnore
 	public DirectRace getDirectRace() {
 		Optional<SignedUp> optional = signedUpTo.stream().filter(s -> s.getRace() instanceof DirectRace).findFirst();

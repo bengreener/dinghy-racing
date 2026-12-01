@@ -18,6 +18,7 @@ import com.bginfosys.dinghyracing.model.Entry;
 import com.bginfosys.dinghyracing.model.Lap;
 import com.bginfosys.dinghyracing.persistence.EntryRepository;
 import com.bginfosys.dinghyracing.persistence.LapRepository;
+import com.bginfosys.dinghyracing.event.EntryUpdatedEvent;
 
 @Service
 public class EntryService implements ApplicationEventPublisherAware {
@@ -71,6 +72,18 @@ public class EntryService implements ApplicationEventPublisherAware {
 		entry = entryRepository.save(entry);
 		publisher.publishEvent(new AfterLinkSaveEvent(entry, entry.getLaps()));
 		return entry;
+	}
+	
+	@Transactional
+	public Entry finishEntry(Long entryId ) {
+		Optional<Entry> optEntry = entryRepository.findById(entryId);
+		if (optEntry.isEmpty()) {
+			throw new EntryNotFoundException(entryId);
+		}
+		optEntry.get().setEarlyFinish(true);
+		raceService.updateProgressIndicators(optEntry.get().getDirectRace());
+		publisher.publishEvent(new EntryUpdatedEvent(optEntry.get()));
+		return optEntry.get();
 	}
 	
 	@Transactional
