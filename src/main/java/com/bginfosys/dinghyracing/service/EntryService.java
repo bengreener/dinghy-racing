@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.bginfosys.dinghyracing.exceptions.DuplicateLapException;
 import com.bginfosys.dinghyracing.exceptions.EntryNotFoundException;
+import com.bginfosys.dinghyracing.exceptions.RaceDoesNotAllowOperationException;
 import com.bginfosys.dinghyracing.model.Entry;
 import com.bginfosys.dinghyracing.model.Lap;
 import com.bginfosys.dinghyracing.persistence.EntryRepository;
@@ -80,10 +81,15 @@ public class EntryService implements ApplicationEventPublisherAware {
 		if (optEntry.isEmpty()) {
 			throw new EntryNotFoundException(entryId);
 		}
-		optEntry.get().setEarlyFinish(true);
-		raceService.updateProgressIndicators(optEntry.get().getDirectRace());
-		publisher.publishEvent(new EntryUpdatedEvent(optEntry.get()));
-		return optEntry.get();
+		if (optEntry.get().getDirectRace().getChequeredFlagFinish()) {
+			optEntry.get().setEarlyFinish(true);
+			raceService.updateProgressIndicators(optEntry.get().getDirectRace());
+			publisher.publishEvent(new EntryUpdatedEvent(optEntry.get()));
+		}
+		else {
+			throw new RaceDoesNotAllowOperationException("Cannot finish an entry early unless race is set to have a chequered flag finish");
+		}
+		return optEntry.get();	
 	}
 	
 	@Transactional
