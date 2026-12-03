@@ -45,10 +45,10 @@ INSERT INTO race (id, name, fleet_id, version)
 INSERT INTO direct_race (id, duration, planned_laps, planned_start_time, `type`, start_type, chequered_flag_finish) 
 	VALUES (1, 2700000000000, 5, "2025-04-03 9:10:00", "PURSUIT", "RRS26", 0);
 
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, version) VALUES (1, 1, 1, null, FALSE, FALSE, 0);
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, version) VALUES (2, 2, 2, null, FALSE, FALSE, 0);
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, version) VALUES (3, 3, 3, null, FALSE, FALSE, 0);
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, version) VALUES (4, 4, 4, null, FALSE, FALSE, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, early_finish, version) VALUES (1, 1, 1, null, FALSE, FALSE, 0, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, early_finish, version) VALUES (2, 2, 2, null, FALSE, FALSE, 0, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, early_finish, version) VALUES (3, 3, 3, null, FALSE, FALSE, 0, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_last_lap, finished_race, early_finish, version) VALUES (4, 4, 4, null, FALSE, FALSE, 0, 0);
 
 INSERT INTO signed_up (id, entry_id, race_id, version) VALUES (1, 1, 1, 0);
 INSERT INTO signed_up (id, entry_id, race_id, version) VALUES (2, 2, 1, 0);

@@ -213,7 +213,7 @@ ALTER TABLE entry DROP COLUMN corrected_time;
 ALTER TABLE direct_race ADD COLUMN start_time_offset NUMERIC(21,0) DEFAULT 0;
 UPDATE race set version = version + 1;
 
--- v2026.5.2 to v2026.11.1
+-- v2026.5.2 to v2026.12.1
 CREATE TABLE dropbox_token_seq (
 	next_val BIGINT NOT NULL,
   PRIMARY KEY (next_val)
@@ -229,4 +229,6 @@ CREATE TABLE dropbox_token (
 ) ENGINE=InnoDB;
 
 ALTER TABLE direct_race ADD COLUMN chequered_flag_finish TINYINT NOT NULL;
+
+ALTER TABLE entry ADD COLUMN early_finish TINYINT NOT NULL;
 

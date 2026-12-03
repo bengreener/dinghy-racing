@@ -71,12 +71,12 @@ INSERT INTO embedded_race (id) VALUES (6);
 INSERT INTO embedded_race_hosts (embedded_race_id, hosts_id) VALUES (5, 4);
 INSERT INTO embedded_race_hosts (embedded_race_id, hosts_id) VALUES (6, 4);
 
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, version) VALUES (1, 1, 1, 4, FALSE, FALSE, 0);
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, version) VALUES (2, 2, 3, 6, FALSE, FALSE, 0);
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, version) VALUES (3, 3, 4, null, FALSE, FALSE, 0);
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, version) VALUES (4, 3, 5, null, FALSE, FALSE, 0);	
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, version) VALUES (5, 1, 1, 4, FALSE, FALSE, 0);
-INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, version) VALUES (6, 3, 5, null, FALSE, FALSE, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, early_finish, version) VALUES (1, 1, 1, 4, FALSE, FALSE, 0, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, early_finish, version) VALUES (2, 2, 3, 6, FALSE, FALSE, 0, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, early_finish, version) VALUES (3, 3, 4, null, FALSE, FALSE, 0, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, early_finish, version) VALUES (4, 3, 5, null, FALSE, FALSE, 0, 0);	
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, early_finish, version) VALUES (5, 1, 1, 4, FALSE, FALSE, 0, 0);
+INSERT INTO entry (id, helm_id, dinghy_id, crew_id, on_Last_lap, finished_race, early_finish, version) VALUES (6, 3, 5, null, FALSE, FALSE, 0, 0);
 
 INSERT INTO signed_up (id, race_id, entry_id, version) VALUES (1, 1, 1, 0);
 INSERT INTO signed_up (id, race_id, entry_id, version) VALUES (2, 1, 2, 0);
