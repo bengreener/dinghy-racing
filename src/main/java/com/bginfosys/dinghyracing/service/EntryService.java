@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.bginfosys.dinghyracing.exceptions.DuplicateLapException;
+import com.bginfosys.dinghyracing.exceptions.EntryDoesNotAllowOperationException;
 import com.bginfosys.dinghyracing.exceptions.EntryNotFoundException;
 import com.bginfosys.dinghyracing.exceptions.RaceDoesNotAllowOperationException;
 import com.bginfosys.dinghyracing.model.Entry;
@@ -88,6 +89,23 @@ public class EntryService implements ApplicationEventPublisherAware {
 		}
 		else {
 			throw new RaceDoesNotAllowOperationException("Cannot finish an entry early unless race is set to have a chequered flag finish");
+		}
+		return optEntry.get();	
+	}
+	
+	@Transactional
+	public Entry unfinishEntry(Long entryId ) {
+		Optional<Entry> optEntry = entryRepository.findById(entryId);
+		if (optEntry.isEmpty()) {
+			throw new EntryNotFoundException(entryId);
+		}
+		if (optEntry.get().getEarlyFinish()) {
+			optEntry.get().setEarlyFinish(false);
+			raceService.updateProgressIndicators(optEntry.get().getDirectRace());
+			publisher.publishEvent(new EntryUpdatedEvent(optEntry.get()));
+		}
+		else {
+			throw new EntryDoesNotAllowOperationException("Cannot unfinish an entry unless entry has been finished early");
 		}
 		return optEntry.get();	
 	}

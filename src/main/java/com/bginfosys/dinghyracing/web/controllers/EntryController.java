@@ -131,6 +131,28 @@ public class EntryController implements ApplicationEventPublisherAware {
 	}
 	
 	/**
+	 * 
+	 */
+	@PatchMapping(path = "/entries/{entryId}/unfinishEntry")
+	public ResponseEntity<EntityModel<Entry>> unfinishEntry(@PathVariable("entryId") Long entryId) {
+		Entry entry = entryService.unfinishEntry(entryId);
+		
+		ResponseEntity<EntityModel<Entry>> responseEntity;
+		
+		Class<?> type = entry.getClass();
+		
+		Links links = linkCollector.getLinksFor(entry);
+		EntityModel<Entry> resource = EntityModel.of(entry);
+		resource.add(links);
+		resource.add(entityLinks.linkToItemResource(type, entryId));
+		
+		responseEntity = ResponseEntity.ok()
+			.header("Content-Type", "application/hal+json")
+			.body(resource);
+		return responseEntity;
+	}
+	
+	/**
 	 * Add laps to entry based on a final lap that provides the number of laps sailed and the time from the start of the race to complete that final lap. 
 	 * Will fail if the number of laps sailed is greater than the number of laps set for the race.
 	 * If number of laps is 0 any time provided will be ignored.
