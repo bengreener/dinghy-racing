@@ -82,14 +82,15 @@ public class EntryService implements ApplicationEventPublisherAware {
 		if (optEntry.isEmpty()) {
 			throw new EntryNotFoundException(entryId);
 		}
-		if (optEntry.get().getDirectRace().getChequeredFlagFinish()) {
-			optEntry.get().setEarlyFinish(true);
-			raceService.updateProgressIndicators(optEntry.get().getDirectRace());
-			publisher.publishEvent(new EntryUpdatedEvent(optEntry.get()));
-		}
-		else {
+		if (!optEntry.get().getDirectRace().getChequeredFlagFinish()) {
 			throw new RaceDoesNotAllowOperationException("Cannot finish an entry early unless race is set to have a chequered flag finish");
 		}
+		if (optEntry.get().getLapsSailed() < 1) {
+			throw new EntryDoesNotAllowOperationException("An entry must have sailed at least one lap before it can be finished");
+		}
+		optEntry.get().setEarlyFinish(true);
+		raceService.updateProgressIndicators(optEntry.get().getDirectRace());
+		publisher.publishEvent(new EntryUpdatedEvent(optEntry.get()));
 		return optEntry.get();	
 	}
 	
