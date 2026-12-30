@@ -1,7 +1,9 @@
 package com.bginfosys.dinghyracing.model;
 
 import java.time.Duration;
+import java.util.Comparator;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -14,6 +16,32 @@ import jakarta.persistence.Version;
 @Entity
 public class SignedUp {
 
+	static public Comparator<SignedUp> byClassAndSailNumberComparator(){
+		return (SignedUp su1, SignedUp su2) -> {
+			int result = su1.getEntry().getDinghy().getDinghyClass().getName().compareTo(su2.getEntry().getDinghy().getDinghyClass().getName());
+			if (result == 0) {
+				String sailNumber1 = su1.getEntry().getDinghy().getSailNumber();
+				String sailNumber2 = su2.getEntry().getDinghy().getSailNumber();
+				// if both sail numbers are numeric sort them in numeric order
+				Pattern pattern = Pattern.compile("^\\d+$");
+				if (pattern.matcher(sailNumber1).matches() && pattern.matcher(sailNumber2).matches()) {
+					Integer intSailNumber1 = Integer.parseInt(sailNumber1);
+					Integer intSailNumber2 = Integer.parseInt(sailNumber2);
+					return intSailNumber1.compareTo(intSailNumber2);
+				}
+				// sort numeric values first
+				if (pattern.matcher(sailNumber1).matches()) {
+					return -1;
+				}
+				if (pattern.matcher(sailNumber2).matches()) {
+					return 1;
+				}
+				return su1.getEntry().getDinghy().getSailNumber().compareTo(su2.getEntry().getDinghy().getSailNumber());
+			}
+			return result;
+		};
+	}
+	
 	protected @Id @GeneratedValue Long id;
 	protected @Version @JsonIgnore Long version;
 	

@@ -29,6 +29,14 @@ public class RaceService {
 		this.raceEventHandler = raceEventHandler;
 	}
 	
+	public Race getRace(Long id) {
+		Optional<Race> optRace = raceRepository.findById(id);
+		if (optRace.isEmpty()) {
+			throw new RaceNotFoundException(id);
+		}
+		return optRace.get();
+	}
+	
 	@Transactional
 	public Race updateCourse(Long raceId, Integer plannedLaps) {
 		Optional<Race> optRace = raceRepository.findById(raceId);
