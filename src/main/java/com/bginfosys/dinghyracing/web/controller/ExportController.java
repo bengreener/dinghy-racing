@@ -14,7 +14,7 @@
  * limitations under the License. 
  */
 
-package com.bginfosys.dinghyracing.web.controllers;
+package com.bginfosys.dinghyracing.web.controller;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

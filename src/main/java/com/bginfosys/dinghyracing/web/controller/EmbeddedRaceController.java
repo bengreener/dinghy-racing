@@ -1,4 +1,4 @@
-package com.bginfosys.dinghyracing.web.controllers;
+package com.bginfosys.dinghyracing.web.controller;
 
 import java.net.URI;
 import java.util.Optional;

@@ -14,7 +14,7 @@
  * limitations under the License. 
  */
 
-package com.bginfosys.dinghyracing.web.controllers;
+package com.bginfosys.dinghyracing.web.controller;
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.data.rest.webmvc.BasePathAwareController;

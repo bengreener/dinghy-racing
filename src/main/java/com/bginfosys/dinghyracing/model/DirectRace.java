@@ -99,6 +99,10 @@ public class DirectRace extends Race implements RaceResult {
 		this.plannedStartTime = plannedStartTime;
 	}
 	
+	public LocalDateTime getStartTime() {
+		return plannedStartTime.plus(startTimeOffset);
+	}
+	
 	public Duration getStartTimeOffset() {
 		return startTimeOffset;
 	}

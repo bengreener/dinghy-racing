@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License. 
  */
-package com.bginfosys.dinghyracing.controller;
+package com.bginfosys.dinghyracing.web.controller;
 
 import java.util.ArrayList;
 import java.util.Comparator;

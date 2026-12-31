@@ -1,6 +1,24 @@
+/*
+ * Copyright 2022-2024 BG Information Systems Ltd
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License. 
+ */
+
 package com.bginfosys.dinghyracing.service;
 
+import java.time.Duration;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -10,8 +28,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.bginfosys.dinghyracing.exceptions.EntryLapsSailedException;
 import com.bginfosys.dinghyracing.exceptions.RaceNotFoundException;
+import com.bginfosys.dinghyracing.model.DinghyClass;
 import com.bginfosys.dinghyracing.model.DirectRace;
 import com.bginfosys.dinghyracing.model.Entry;
+import com.bginfosys.dinghyracing.model.PursuitRaceDinghyClassStart;
 import com.bginfosys.dinghyracing.model.Race;
 import com.bginfosys.dinghyracing.model.SignedUp;
 import com.bginfosys.dinghyracing.persistence.RaceRepository;
@@ -24,9 +44,32 @@ public class RaceService {
 	
 	private final RaceEventHandler raceEventHandler;
 	
-	public RaceService(RaceRepository raceRepository, RaceEventHandler raceEventHandler) {
+	private final DinghyClassService dinghyClassService;
+	
+	public RaceService(RaceRepository raceRepository, RaceEventHandler raceEventHandler, DinghyClassService dinghyClassService) {
 		this.raceRepository = raceRepository;
 		this.raceEventHandler = raceEventHandler;
+		this.dinghyClassService = dinghyClassService;
+	}
+	
+	public List<PursuitRaceDinghyClassStart> getPursuitRaceStarts(DirectRace race) {
+		List<DinghyClass> sortedDinghyClasses = race.getFleet().getDinghyClasses().stream()
+				.sorted((DinghyClass dc1, DinghyClass dc2) -> dc1.getPortsmouthNumber().compareTo(dc2.getPortsmouthNumber()) * -1).collect(Collectors.toList());
+		if (sortedDinghyClasses.size() < 1) {
+			// A fleet with no specific dinghy classes included is considered an open fleet and any dinghy of any class can sail in it
+			sortedDinghyClasses = dinghyClassService.getAllDinghyClasses().stream()
+				.sorted((DinghyClass dc1, DinghyClass dc2) -> dc1.getPortsmouthNumber().compareTo(dc2.getPortsmouthNumber()) * -1).collect(Collectors.toList());
+		}
+		DinghyClass baseClass = sortedDinghyClasses.get(0);
+		return sortedDinghyClasses.stream().map(dinghyClass -> {
+			// race.duration - (race.duration x dinghyClass.portsmouthNumber / baseClass.portsmouthNumber)
+			Duration startOffset = race.getDuration().minus(race.getDuration().multipliedBy(dinghyClass.getPortsmouthNumber().longValue()).dividedBy(baseClass.getPortsmouthNumber().longValue()));
+			if (startOffset.getNano() > 0) {
+				// raise start offset to next full second; this has the opposite effect of dropping nanos from time sailed for a handicap race
+				startOffset = startOffset.minus(Duration.ofNanos(startOffset.getNano())).plus(Duration.ofSeconds(1L));
+			}
+			return new PursuitRaceDinghyClassStart(dinghyClass, race.getStartTime().plus(startOffset), startOffset);
+		}).collect(Collectors.toList());
 	}
 	
 	public Race getRace(Long id) {
